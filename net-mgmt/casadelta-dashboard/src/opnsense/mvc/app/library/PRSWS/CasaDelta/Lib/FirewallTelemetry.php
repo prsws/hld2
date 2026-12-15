@@ -16,6 +16,7 @@ final class FirewallTelemetry
 {
     public function __construct(
         public readonly ?string $hostname = null,
+        public readonly ?string $version = null,
         public readonly ?int $last_boot = null,
         public readonly ?int $uptime_s = null,
         public readonly ?int $cpu_cores = null,
@@ -33,7 +34,8 @@ final class FirewallTelemetry
         public readonly ?int $disk_free = null,
         public readonly ?float $cpu_temperature = null,
         public readonly bool $cpu_temperature_present = false,
-        public readonly ?int $memory_arc_bytes = 0,
+        public readonly int $memory_arc_bytes = 0,
+        public readonly ?int $pagesize = null,
     ) {
     }
 
@@ -41,9 +43,10 @@ final class FirewallTelemetry
      * Returns a new instance with all fields set to null except the default values.
  */
     public static function allUnavailable(): self
-    {
+ {
         return new self(
             hostname: null,
+            version: null,
             last_boot: null,
             uptime_s: null,
             cpu_cores: null,
@@ -62,6 +65,7 @@ final class FirewallTelemetry
             cpu_temperature: null,
             cpu_temperature_present: false,
             memory_arc_bytes: 0,
+            pagesize: null,
         );
     }
 }
